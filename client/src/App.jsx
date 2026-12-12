@@ -1,0 +1,41 @@
+import { useEffect, useState } from 'react';
+import WorkshopList from './components/WorkshopList.jsx';
+
+export default function App() {
+  const [workshops, setWorkshops] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetch('/api/workshops')
+      .then((res) => {
+        if (!res.ok) throw new Error(`Server error (${res.status})`);
+        return res.json();
+      })
+      .then(setWorkshops)
+      .catch((err) => setError(`Could not load workshops: ${err.message}`))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <>
+      <header className="site-header">
+        <h1>Workshop Booking</h1>
+        <nav className="nav">
+          <a href="#workshops">Workshops</a>
+        </nav>
+      </header>
+      <main>
+        <section id="workshops">
+          <h2>Available workshops</h2>
+          {loading && <p>Loading workshops...</p>}
+          {error && <p className="error">{error}</p>}
+          {!loading && !error && <WorkshopList workshops={workshops} />}
+        </section>
+      </main>
+      <footer className="site-footer">
+        <p>&copy; 2026 MUST Web Engineering</p>
+      </footer>
+    </>
+  );
+}
