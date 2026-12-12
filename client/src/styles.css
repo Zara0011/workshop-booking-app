@@ -2,7 +2,7 @@
 body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #f5f6fa; }
 h1, h2, h3 { margin: 0 0 .5rem; }
 a { color: #1a56db; }
-.muted { color: #aaa; margin: .25rem 0; }
+.muted { color: #595959; margin: .25rem 0; }
 .error { color: #b00020; font-weight: 600; }
 .success { color: #0a6b2d; font-weight: 600; }
 
