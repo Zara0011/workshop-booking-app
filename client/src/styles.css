@@ -24,7 +24,8 @@ section { margin-bottom: 2rem; }
 form { display: flex; flex-direction: column; gap: .75rem; max-width: 420px; }
 label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
 input, select, button { font: inherit; padding: .6rem; border: 1px solid #888; border-radius: 6px; }
-input, select, button { outline: none; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #1a56db; outline-offset: 2px; }
+.nav a:focus-visible { outline-color: #fff; }
 button { background: #1a56db; color: #fff; border: 0; cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
 
