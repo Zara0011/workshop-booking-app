@@ -6,8 +6,8 @@ Before = git tag `before-fixes`. After = latest commit on `main`.
 ## Scores
 | | Accessibility | Performance |
 |---|---|---|
-| Before | __ / 100 | __ / 100 |
-| After  | __ / 100 | __ / 100 |
+| Before | _94_ / 100 | _82_ / 100 |
+| After  | _100_ / 100 | _82_ / 100 |
 
 Screenshots: `lighthouse-before.png`, `lighthouse-after.png`
 

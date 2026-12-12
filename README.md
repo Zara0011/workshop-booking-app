@@ -1,6 +1,6 @@
 # Workshop Booking App (React + Express)
 
-GitHub repository: https://github.com/YOUR-USERNAME/YOUR-REPO   <!-- replace with your link -->
+GitHub repository: https://github.com/Zara0011/workshop-booking-app.git   <!-- replace with your link -->
 
 A small full-stack app. The Express API keeps workshops and bookings in memory;
 the React (Vite) front end lists workshops and lets a student book one.
