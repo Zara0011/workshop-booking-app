@@ -21,6 +21,30 @@ app.get('/api/workshops', (req, res) => {
   res.json(workshops);
 });
 
-//BOOKINGS_PLACEHOLDER
+app.get('/api/bookings', (req, res) => {
+  res.json(bookings);
+});
+
+app.post('/api/bookings', (req, res) => {
+  const { name, workshopId } = req.body || {};
+
+  if (typeof name !== 'string' || name.trim() === '') {
+    return res.status(400).json({ error: 'Name is required' });
+  }
+
+  const workshop = workshops.find((w) => w.id === Number(workshopId));
+  if (!workshop) {
+    return res.status(404).json({ error: 'Workshop not found' });
+  }
+
+  const booking = {
+    id: nextBookingId++,
+    name: name.trim(),
+    workshopId: workshop.id,
+    workshopTitle: workshop.title
+  };
+  bookings.push(booking);
+  res.status(201).json(booking);
+});
 
 app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
